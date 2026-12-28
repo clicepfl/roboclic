@@ -26,6 +26,7 @@ The available commands are:
 - `DATABASE_URL` (optional): The url of the SQLite database. Defaults to `sqlite://${DATA_DIR}/db.sqlite`.
 - `DIRECTUS_URL`: Base url of the Directus instance used.
 - `DIRECTUS_TOKEN`: Token for Directus RoboCLIC user.
+- `ALERT_CHAT_ID`: Id of the chat in which to ping admins if something is wrong with the server.
 
 ## Deployment
 

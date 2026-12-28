@@ -17,10 +17,12 @@ use crate::{
 mod cmd_authentication;
 mod cmd_bureau;
 mod cmd_poll;
+// --------- //
 mod commands;
 mod config;
 mod directus;
 mod handle_link;
+mod server;
 
 pub type HandlerResult = Result<(), Box<dyn std::error::Error + Send + Sync>>;
 

@@ -28,7 +28,7 @@ pub struct Committee {
     pub id: i32,
     #[serde(rename = "name")]
     pub name: String,
-    pub poll_count: i32,
+    pub poll_count: Option<i32>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -66,7 +66,10 @@ pub async fn update_committee(committee: Vec<Committee>) {
                 .patch(format!("{}/items/members/{}", config().directus_url, c.id))
                 .bearer_auth(&config().directus_token)
                 .header("Content-Type", "application/json")
-                .body(format!(r#"{{ "poll_count": {} }}"#, c.poll_count))
+                .body(format!(
+                    r#"{{ "poll_count": {} }}"#,
+                    c.poll_count.unwrap_or(0)
+                ))
                 .send(),
         );
     }

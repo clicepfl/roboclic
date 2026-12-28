@@ -174,7 +174,7 @@ pub async fn set_quote(
                 .map(|c| {
                     if c.name == target {
                         Committee {
-                            poll_count: c.poll_count + 1,
+                            poll_count: Some(c.poll_count.map_or(1, |c| c + 1)),
                             ..c
                         }
                     } else {
@@ -201,14 +201,14 @@ pub async fn stats(bot: Bot, msg: Message) -> HandlerResult {
         }
     };
 
-    committee.sort_by_key(|r| r.poll_count);
+    committee.sort_by_key(|r| r.poll_count.unwrap_or(0));
 
     bot.send_message(
         msg.chat.id,
         committee
             .into_iter()
             .rev()
-            .map(|c| format!("- {} (polls: {})", c.name, c.poll_count))
+            .map(|c| format!("- {} (polls: {})", c.name, c.poll_count.unwrap_or(0)))
             .collect::<Vec<_>>()
             .join("\n"),
     )

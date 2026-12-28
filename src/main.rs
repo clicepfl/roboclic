@@ -48,7 +48,7 @@ async fn main() {
     update_committee(vec![Committee {
         id: 1,
         name: "".into(),
-        poll_count: 15,
+        poll_count: Some(15),
     }])
     .await;
 

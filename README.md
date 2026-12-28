@@ -35,6 +35,16 @@ The bot can be run either using [cargo](https://doc.rust-lang.org/cargo/), or th
 
 The latter is preferred, since it allows off-the-shelf use. The configuration required is the same as specified above, the config file can directly be mounted in the container.
 
+## Webhook
+
+The bot provides a way to alert a channel, by posting to a webhook.
+The channel is set from the ID set in environment.
+You must also pass a webhook secret which must match the one set in environment.
+
+Its usage works by making a POST request to `/alert`, with the 2 required flags
+- `secret`: must match `WEBHOOK_SECRET`
+- `message`: the message to send
+
 ## References
 
 - Language: [Rust](https://rust-lang.org)

@@ -17,6 +17,8 @@ pub struct Config {
     pub directus_token: String,
     #[envconfig(from = "ALERT_CHAT_ID")]
     pub alert_chat_id: i64,
+    #[envconfig(from = "WEBHOOK_SECRET")]
+    pub webhook_secret: String,
 }
 
 static CONFIG: OnceLock<Config> = OnceLock::new();

@@ -22,7 +22,7 @@ mod commands;
 mod config;
 mod directus;
 mod handle_link;
-mod server;
+mod webhook;
 
 pub type HandlerResult = Result<(), Box<dyn std::error::Error + Send + Sync>>;
 
@@ -59,6 +59,7 @@ async fn main() {
     let database = init_db().await;
 
     let bot = Bot::new(config::config().bot_token.clone());
+    let alert_bot = bot.clone();
     bot.set_my_commands(Command::bot_commands()).await.unwrap();
 
     log::info!("Initializing dispatchers");
@@ -81,6 +82,15 @@ async fn main() {
     ])
     .enable_ctrlc_handler()
     .build();
+
+    tokio::spawn(async move {
+        rocket::build()
+            .manage(alert_bot)
+            .mount("/", rocket::routes![webhook::post_message])
+            .launch()
+            .await
+            .expect("Rocket should launch without issue");
+    });
 
     log::info!("Starting command bot");
     bot_dispatcher.dispatch().await;

@@ -17,3 +17,4 @@ rand = "0.8.5"
 sqlx = { version = "0.7.3", features = ["sqlite", "runtime-tokio"] }
 reqwest = "0.12.4"
 dotenvy = "0.15.7"
+rocket = { version = "0.5.5", features = ["json", "serde_json"] }

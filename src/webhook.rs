@@ -7,7 +7,7 @@ use teloxide::{
 
 use crate::config;
 
-#[rocket::get("/alert?<secret>&<message>")]
+#[rocket::post("/alert?<secret>&<message>")]
 pub async fn post_message(
     secret: String,
     message: String,
